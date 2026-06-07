@@ -1,0 +1,119 @@
+Meal Time Backend - Step by Step Setup Guide
+===========================================
+
+This file explains how to run the backend on this Windows system.
+
+1. Install required software
+---------------------------
+1. Install Node.js LTS from https://nodejs.org/
+   - After installation, open Command Prompt and run:
+     node -v
+     npm -v
+   - If both commands work, Node.js is installed correctly.
+
+2. Install PostgreSQL and pgAdmin
+---------------------------------
+1. Install PostgreSQL on your system.
+2. Install pgAdmin as well.
+3. Start PostgreSQL service from Windows Services or from the PostgreSQL setup wizard.
+4. Open pgAdmin.
+5. Connect to the local PostgreSQL server.
+6. Create a new database named:
+   meal_time
+
+Important:
+- The backend is already configured to use this database name.
+- The default database settings are in the file .env:
+  - DB_HOST=localhost
+  - DB_PORT=5432
+  - DB_USER=postgres
+  - DB_PASS=admin
+  - DB_NAME=meal_time
+
+If your PostgreSQL password is different from admin, update the .env file before starting the backend.
+
+2. Open the backend folder
+--------------------------
+1. Open Command Prompt.
+2. Go to the backend folder:
+   cd path\to\backend
+
+Example:
+cd e:\backend
+
+3. Install project dependencies
+-------------------------------
+Run this command:
+npm install
+
+This will install all packages needed by the backend.
+
+4. Start the backend
+--------------------
+Run this command:
+npm run start:dev
+
+This starts the NestJS backend in development mode.
+
+You should see a message showing the server is running.
+
+5. Open the backend in the browser
+-----------------------------------
+Once the server is running, open:
+http://localhost:3000
+
+Swagger API documentation is available here:
+http://localhost:3000/api
+
+6. What this backend does
+-------------------------
+This project is a NestJS backend for the Meal Time application.
+It contains these main modules:
+- auth: login and authentication
+- users: user management
+- products: food/product management
+- orders: order creation and management
+
+It also uses:
+- PostgreSQL as the database
+- TypeORM for database connection and entities
+- Swagger for API documentation
+
+7. Important files to know
+-------------------------
+- package.json: contains scripts and dependencies
+- src/main.ts: starts the application
+- src/app.module.ts: main NestJS module and database configuration
+- src/modules/: all feature modules
+- src/entities/: database entity models
+- .env: environment settings (port, DB settings, JWT secret)
+
+8. If something does not work
+----------------------------
+If the server does not start, check these first:
+1. PostgreSQL is running
+2. pgAdmin database meal_time exists
+3. The .env file has the correct database password
+4. You ran npm install
+
+9. Common useful commands
+-------------------------
+To start the backend:
+npm run start:dev
+
+To build the project:
+npm run build
+
+To start the compiled version:
+npm run start
+
+10. Summary
+-----------
+To run this backend on this system:
+1. Install Node.js
+2. Install PostgreSQL and pgAdmin
+3. Create database meal_time in pgAdmin
+4. Open backend folder in Command Prompt
+5. Run npm install
+6. Run npm run start:dev
+7. Open http://localhost:3000
